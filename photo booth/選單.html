@@ -1,0 +1,82 @@
+<!DOCTYPE html> 
+<html lang="zh-Hant"> 
+<head> 
+    <meta charset="UTF-8"/> 
+    <title>Unframed</title> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" /> <!--社群icon-->
+    
+    <style> 
+    body{
+    margin:0;
+    height:100vh; /* 整個視窗高度 */
+    display:flex;
+    justify-content:center; /* 水平置中 */
+    align-items:center;     /* 垂直置中 */
+
+    font-family:sans-serif;
+    background-image:url(background.jpg);
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+    background-position:center;
+    background-size:cover;
+}
+
+button{
+    border-radius:10px;
+    cursor:pointer;
+    padding:10px 20px;
+    border:none;
+    background:#817a7d;
+    color:white;
+    font-size:60px; /* 可以放大字體 */
+
+}
+.img-btn{
+    background:none;
+    border:none;
+    padding:0;
+    cursor:pointer;
+}
+
+.img-btn img{
+    height:400px /* 控制圖片大小 */
+}
+
+.button-group{
+    display:flex;
+    gap:50px; /* 按鈕間距，可自行調整 */
+}
+.img-btn img:hover{
+    transform:scale(1.1);
+    background-color: #b9a8a8;
+    box-shadow: 0px 20px 100px rgba(123, 55, 55, 0.3); /* 懸停時增加陰影 */
+    animation:pulse 1.8s ease-in-out infinite;
+}
+@keyframes pulse{
+    0%{ transform:scale(1); }
+    50%{ transform:scale(1.08); }
+    100%{ transform:scale(1); }
+}
+
+</style> 
+
+</head> 
+    
+<body> 
+    
+    <div class="button-group">
+    
+        <button onclick="location.href='左右.html'" class="img-btn">
+            <img src="button-1.png">
+        </button>
+
+        <button onclick="location.href='左右.html'" class="img-btn">
+            <img src="button-2.png">
+        </button>
+    </div>
+
+    <script> 
+        
+    </script> 
+</body> 
+</html>

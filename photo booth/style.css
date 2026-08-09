@@ -1,0 +1,68 @@
+body { 
+    margin:0; 
+    font-family:sans-serif; 
+    background-image: url(background.jpg); 
+    background-repeat: no-repeat; 
+    background-attachment: fixed; 
+    background-position: center; 
+    background-size: cover; 
+} 
+/* 整體左右排版 */ 
+.container{ 
+    display:flex; 
+    justify-content:center; 
+    align-items:flex-start; 
+    gap:30px; 
+    padding-top:50px; 
+} 
+/* 左邊鏡頭 */ 
+.left{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+/* 右邊四格 */ 
+.right{ 
+    display:flex; 
+    justify-content:center; 
+} 
+/* 鏡頭 */ 
+video{ 
+    width:80%; 
+    border-radius:10px; 
+    margin-top:100px; 
+} 
+/* 四格照片 */ 
+canvas{ 
+    width:260px; 
+    border-radius:10px; 
+    border:5px solid white; 
+} 
+/* 按鈕 */ 
+button{ 
+    border-radius:10px; 
+    cursor:pointer; 
+    padding:10px 20px; 
+    border:none; 
+    background:#ff6fae; 
+    color:white; 
+    margin-top:10px; 
+} 
+.camera-box{ 
+    position:relative; 
+    display:inline-block; 
+} 
+.camera-box button{
+    position:absolute;
+    bottom:-50px;
+    left:40%;
+    transform:translateX(-50%);
+}
+#countdown{ 
+    position:absolute; 
+    top:50%; left:50%; 
+    transform:translate(-50%, -50%); 
+    font-size:32px; color:white; 
+    opacity: 0.5; 
+    font-weight:bold; 
+}
