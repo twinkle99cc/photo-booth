@@ -1,0 +1,253 @@
+<!DOCTYPE html> 
+<html lang="zh-Hant"> 
+<head> 
+    <meta charset="UTF-8"/> 
+    <title>Unframe</title> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" /> <!--社群icon-->
+    <link rel="icon" href="mcudc.ico" type="image/x-icon" />
+
+<style> 
+
+body { 
+    margin:0; 
+    font-family:sans-serif; 
+    background-image: url(background.jpg); 
+    background-repeat: no-repeat; 
+    background-attachment: fixed; 
+    background-position: center; 
+    background-size: cover; 
+} 
+/* 整體左右排版 */ 
+.container{ 
+    display:flex; 
+    justify-content:center; 
+    align-items:flex-start; 
+    gap:30px; padding-top:50px; 
+} 
+/* 左邊鏡頭 */ 
+.left{ 
+    display:flex; 
+    flex-direction:column; 
+    align-items:center; 
+    margin-top:-20px;
+} 
+/* 右邊四格 */ 
+.right{ 
+    display:flex; 
+    justify-content:center; 
+    align-items:flex-start; 
+    margin-top:-20px;
+} 
+.camera-box{ 
+    position:relative; 
+    display:inline-block; 
+    margin-top:80px; 
+} 
+/* 鏡頭 */ 
+video{ 
+    width:100%; 
+    border-radius:10px; 
+    transform: scaleX(-1); 
+    display:block; 
+} 
+/* 四格照片 */ 
+canvas{ 
+    width:200px; 
+    border-radius:10px; 
+    border:5px solid white; 
+} 
+.btn-group{
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+    justify-content: center;
+}
+/* 按鈕 */ 
+button{ 
+    border-radius:10px; 
+    cursor:pointer; 
+    padding:10px 20px; 
+    border:none; 
+    background:#ff6fae; 
+    color:white;
+     margin-top:10px; 
+}
+#nextBtn{
+    display:none;
+}
+#countdown{ 
+    position:absolute; 
+    top:0; 
+    left:0; 
+    width:100%; 
+    height:100%; 
+    display:flex; 
+    justify-content:center; 
+    align-items:center; 
+    font-size:48px; 
+    color:white; 
+    opacity: 0.5; 
+    font-weight:bold; 
+    pointer-events:none; 
+    text-shadow:0 0 10px rgba(0,0,0,0.6); 
+} 
+.shoot-btn{ 
+    display:block;
+    margin:15px auto 0 auto; /* 置中 */ 
+    padding:10px 20px; 
+    border:none; 
+    border-radius:10px; 
+    background:#ff6fae; 
+    color:white; 
+    cursor:pointer; 
+} 
+.photostrip{ 
+    position:relative; 
+    width:300px; 
+    height:900px; 
+    background:#666; 
+
+    transform: scale(0.7);
+    transform-origin: top center;
+    
+} 
+#slot1{
+    position:absolute;
+    top:29.88px;
+    left:37px;
+    width:225px;
+    height:168.75px;
+}
+
+#slot2{
+    position:absolute;
+    top:211.10px;
+    left:37px;
+    width:225px;
+    height:168.75px;
+}
+
+#slot3{
+    position:absolute;
+    top:392.32px;
+    left:37px;
+    width:225px;
+    height:168.75px;
+}
+
+#slot4{
+    position:absolute;
+    top:573.54px;
+    left:37px;
+    width:225px;
+    height:168.75px;
+}
+</style> 
+
+</head> 
+
+<body> 
+    <div class="container"> 
+        <!-- 左邊：鏡頭 --> 
+         <div class="left"> 
+            <div class="camera-box"> 
+                <video id="camera" autoplay></video> 
+                <div id="countdown"></div> 
+            </div> 
+            <div class="btn-group">
+                <button class="shoot-btn" onclick="startFourShot()">take a shot</button> 
+                <button id="nextBtn" class="shoot-btn" onclick="goNextPage()">下一步</button>
+            </div>
+        </div> 
+        <!-- 右邊：四格 --> 
+         <div class="right"> 
+            <div class="photostrip"> 
+                <img id="slot1"> 
+                <img id="slot2"> 
+                <img id="slot3"> 
+                <img id="slot4"> 
+            </div> 
+        </div> 
+    </div> 
+    
+<script> 
+
+const video = document.getElementById("camera"); 
+const countdownText = document.getElementById("countdown"); 
+const slots = [
+    document.getElementById("slot1"),
+    document.getElementById("slot2"),
+    document.getElementById("slot3"),
+    document.getElementById("slot4")
+];
+const nextBtn = document.getElementById("nextBtn"); 
+let currentIndex = 0; 
+// 開鏡頭 
+async function openCamera(){ 
+    const stream = await navigator.mediaDevices.getUserMedia({ video: true }); 
+    video.srcObject = stream; 
+} 
+openCamera();
+function takePhoto(){
+    const tempCanvas = document.createElement("canvas");
+    const ctx = tempCanvas.getContext("2d");
+
+    tempCanvas.width = video.videoWidth;
+    tempCanvas.height = video.videoHeight;
+
+    ctx.save();
+    ctx.scale(-1,1);
+
+    ctx.drawImage(
+        video,
+        -tempCanvas.width,
+        0
+    );
+
+    ctx.restore();
+
+    const imgData = tempCanvas.toDataURL("image/png");
+
+    slots[currentIndex].src = imgData;
+
+    currentIndex++;
+}
+    // 倒數 
+    function shoot(){ 
+        let timeLeft = 3; countdownText.innerText = timeLeft; 
+        const timer = setInterval(() => { 
+            timeLeft--; 
+            countdownText.innerText = timeLeft; if(timeLeft <= 0){ 
+                clearInterval(timer); takePhoto(); 
+                if(currentIndex < 4){ 
+                    setTimeout(shoot, 500); 
+                }
+                else{ 
+                    countdownText.innerText = "DONE！";
+                    // 顯示下一步按鈕
+                    nextBtn.style.display = "block";
+                } 
+            } 
+        }, 1000); 
+    } 
+    // 開始 
+    function startFourShot(){ 
+        currentIndex = 0; 
+        slots.forEach(slot=>{
+            slot.src = "";
+        }); 
+        shoot(); 
+    } 
+    function goNextPage(){
+
+        localStorage.setItem("photo1", slots[0].src);
+        localStorage.setItem("photo2", slots[1].src);
+        localStorage.setItem("photo3", slots[2].src);
+        localStorage.setItem("photo4", slots[3].src);
+
+        window.location.href = "111photo.html";
+}
+    
+</script>
+</body> 
+</html>

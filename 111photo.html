@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8"/>
+    <title>選框</title>
+<style>
+    
+body{
+    margin: 0;
+    font-family: sans-serif;
+    background-image: url(background.jpg);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: center;
+    background-size: cover;
+}
+.container{
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    gap:30px;
+    padding-top:50px;
+}
+
+.left{
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+}
+
+.photostrip{ 
+    position:relative; 
+    width:300px; 
+    height:900px; 
+    background:#666; 
+
+    transform: scale(0.7);
+    transform-origin: top center;
+}
+
+#s1,#s2,#s3,#s4{ 
+    position:absolute; 
+    left:37px; 
+    width:225px; 
+    height:168.75px; 
+}
+
+#s1{
+    top:29.88px;
+}
+
+#s2{
+    top:211.10px;
+}
+
+#s3{
+    top:392.32px;
+}
+
+#s4{
+    top:573.54px;
+}
+
+.right{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+.img-btn{
+    background:none;
+    border:none;
+    padding:0;
+    cursor:pointer;
+}
+
+.img-btn img{
+    height:350px /* 控制圖片大小 */
+}
+
+.button-group{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap:20px;
+}
+.button-group button:nth-child(5){
+    grid-column: 1 / 2;
+}
+
+.button-group button:nth-child(6){
+    grid-column: 2 / 3;
+}
+
+.button-group button:nth-child(7){
+    grid-column: 3 / 4;
+}
+.img-btn img:hover{
+    transform:scale(1.1);
+    background-color: #b9a8a8;
+    box-shadow: 0px 20px 100px rgba(123, 55, 55, 0.3); /* 懸停時增加陰影 */
+   
+}
+/* 按鈕 */ 
+button{ 
+    border-radius:10px; 
+    cursor:pointer; 
+    padding:10px 20px; 
+    border:none; 
+    background:#ff6fae; 
+    color:white;
+     margin-top:10px; 
+}
+.btn{
+    background:none;
+    border:none;
+    padding:0;
+    cursor:pointer;
+}
+
+.btn img{
+    width:120px;   /* 控制大小 */
+    height:auto;
+    display:block;
+}
+#frameOverlay{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+
+    z-index:10;
+    pointer-events:none;
+}
+
+</style>
+
+</head>
+
+<body>
+    <div class="container">
+
+    <div class="left">
+        <div class="photostrip">
+            <img id="s1" src="">
+<img id="s2" src="">
+<img id="s3" src="">
+<img id="s4" src="">
+
+            <img id="frameOverlay" src="">
+        </div>
+    </div>
+
+    <!-- 👇 按鈕搬進來 -->
+    <div class="right">
+        <div class="button-group">
+
+            <!--<button onclick="location.href='左右.html'" class="img-btn">
+                <img src="button-1.png">
+            </button>                -->
+
+            <button onclick="changeFrame('frame1.png')" class="btn">
+                <img src="frame1.png">
+            </button>
+               
+
+        </div>
+    </div>
+    </div>
+
+
+
+    
+</body>
+
+<script>
+    window.onload = function(){
+
+        document.getElementById("s1").src = localStorage.getItem("photo1");
+        document.getElementById("s2").src = localStorage.getItem("photo2");
+        document.getElementById("s3").src = localStorage.getItem("photo3");
+        document.getElementById("s4").src = localStorage.getItem("photo4");
+
+    }
+    function changeFrame(frameFile){
+
+    document.getElementById("frameOverlay").src = frameFile;
+
+}
+</script>
+</html>

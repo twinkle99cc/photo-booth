@@ -1,0 +1,56 @@
+<!DOCTYPE html> 
+<html lang="zh-Hant"> 
+<head> 
+    <meta charset="UTF-8"/> 
+    <title>Unframe</title> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" /> <!--社群icon-->
+    <link rel="icon" href="mcudc.ico" type="image/x-icon" />
+    <style> 
+    body{
+    margin:0;
+    height:100vh; /* 整個視窗高度 */
+    display:flex;
+    justify-content:center; /* 水平置中 */
+    align-items:center;     /* 垂直置中 */
+
+    font-family:sans-serif;
+    background-image:url(background.jpg);
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+    background-position:center;
+    background-size:cover;
+}
+.btn{
+    border:none;
+    background:transparent;  /* 重點：讓背景消失 */
+    cursor:pointer;
+    padding:0;
+}
+
+.btn img{
+    width:200px;   /* 你可以自己調大小 */
+    height:auto;
+    display:block;
+    transition:0.3s;
+}
+
+.btn:hover img{
+    transform:scale(1.05);
+    filter:brightness(1.1);
+}
+</style> 
+</head> 
+    
+<body> 
+    <button class="btn" id="startBtn">
+    <img src="un.png" alt="start">
+</button>
+        
+
+</body> 
+    <script> 
+        document.getElementById("startBtn").onclick = function () {
+            location.href = "shot.html";
+        };
+    </script> 
+</html>
